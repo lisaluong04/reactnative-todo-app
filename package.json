@@ -2,9 +2,12 @@
   "name": "todo-app",
   "version": "1.0.0",
   "main": "index.js",
+  "homepage": "https://lisaluong04.github.io/reactnative-todo-app",
   "scripts": {
     "start": "expo start",
-    "web": "expo start --web"
+    "web": "expo start --web",
+    "predeploy": "expo export -p web && node -e \"require('fs').writeFileSync('dist/.nojekyll', '')\"",
+    "deploy": "gh-pages --nojekyll -d dist"
   },
   "dependencies": {
     "@expo/metro-runtime": "~55.0.7",
@@ -17,5 +20,8 @@
     "react-native-safe-area-context": "^5.7.0",
     "react-native-web": "^0.21.0"
   },
-  "private": true
+  "private": false,
+  "devDependencies": {
+    "gh-pages": "^6.3.0"
+  }
 }
